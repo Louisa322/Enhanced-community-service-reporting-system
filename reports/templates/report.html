@@ -1,10 +1,288 @@
-<h2>Report an Issue</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report an Issue - Community Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #009688;
+            box-shadow: 0 0 0 3px rgba(0,150,136,0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .priority-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .priority-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .priority-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .priority-btn.selected {
+            background: #009688;
+            color: white;
+            border-color: #009688;
+        }
+        
+        .priority-low { border-left: 4px solid #4caf50; }
+        .priority-normal { border-left: 4px solid #2196f3; }
+        .priority-high { border-left: 4px solid #ff9800; }
+        .priority-urgent { border-left: 4px solid #f44336; }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #009688;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background: #00796b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #009688;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 25px;
+            }
+            
+            .priority-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
 
-<form>
-    <input placeholder="Category"><br><br>
-    <textarea placeholder="Description"></textarea><br><br>
-    <button>Submit</button>
-</form>
+<div class="container">
+    <div class="form-card">
+        <h1>📝 Report a Community Issue</h1>
+        <p class="subtitle">Help us improve your community by reporting problems</p>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="POST" action="/report/">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="required">Issue Type</label>
+                <select name="issue_type" required>
+                    <option value="">Select issue type</option>
+                    <option value="Water Leak">💧 Water Leak</option>
+                    <option value="Pothole">🕳️ Pothole</option>
+                    <option value="Electricity Fault">⚡ Electricity Fault</option>
+                    <option value="Waste Collection">🗑️ Waste Collection</option>
+                    <option value="Street Light Out">💡 Street Light Out</option>
+                    <option value="Other">📌 Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Location (Street/Area)</label>
+                <input type="text" name="location" placeholder="e.g., Main Street, near Shoprite">
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Description</label>
+                <textarea name="description" placeholder="Please provide detailed information about the issue..." required oninput="updateCharCount(this)"></textarea>
+                <div class="char-count"><span id="charCount">0</span> characters</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Priority Level</label>
+                <div class="priority-buttons">
+                    <div class="priority-btn priority-low" data-priority="Low">🟢 Low</div>
+                    <div class="priority-btn priority-normal" data-priority="Normal">🔵 Normal</div>
+                    <div class="priority-btn priority-high" data-priority="High">🟠 High</div>
+                    <div class="priority-btn priority-urgent" data-priority="Urgent">🔴 Urgent</div>
+                </div>
+                <input type="hidden" name="priority" id="selectedPriority" value="Normal">
+            </div>
+            
+            <button type="submit" class="btn-submit">🚀 Submit Report</button>
+        </form>
+        
+        <a href="/report/home" class="btn-back">← Back to Home</a>
+    </div>
+</div>
 
-<br>
-<a href="/">Back to Home</a>
+<script>
+    // Priority button selection
+    const priorityBtns = document.querySelectorAll('.priority-btn');
+    const priorityInput = document.getElementById('selectedPriority');
+    
+    priorityBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            priorityBtns.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            priorityInput.value = this.dataset.priority;
+        });
+    });
+    
+    // Character counter for description
+    function updateCharCount(textarea) {
+        const count = textarea.value.length;
+        document.getElementById('charCount').innerText = count;
+    }
+    
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const issueType = document.querySelector('select[name="issue_type"]').value;
+        const description = document.querySelector('textarea[name="description"]').value;
+        
+        if (!issueType) {
+            e.preventDefault();
+            alert('Please select an issue type');
+            return false;
+        }
+        
+        if (!description || description.length < 10) {
+            e.preventDefault();
+            alert('Please provide a description (minimum 10 characters)');
+            return false;
+        }
+    });
+</script>
+
+</body>
+</html>
