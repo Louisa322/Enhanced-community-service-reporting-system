@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Issues</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        .status {
+            font-weight: bold;
+        }
+        .btn {
+            padding: 8px 12px;
+            background-color: #009688;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Track Your Requests</h1>
+
+    {% for issue in issues %}
+    <div class="card">
+        <p><strong>Issue ID:</strong> {{ issue.id }}</p>
+        <p><strong>Type:</strong> {{ issue.type }}</p>
+        <p class="status"><strong>Status:</strong> {{ issue.status }}</p>
+
+        <button class="btn">View Details</button>
+        <button class="btn">Refresh Status</button>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
